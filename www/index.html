@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChatRewind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f7f5;--fg:#1c1c1a;--muted:#77776f;--card:#fff;--border:#d9d9d2;--accent:#4f46e5}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#f1f1ee;--muted:#9a9a92;--card:#222221;--border:#3a3a38;--accent:#818cf8}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
+.wrap{width:100%;max-width:420px;text-align:center}
+h1{margin:0 0 20px;font-size:22px}
+input{width:100%;padding:14px 16px;font-size:18px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--fg);outline:none}
+input:focus{border-color:var(--accent)}
+#out{margin-top:32px;font-size:40px;font-weight:700;color:var(--accent);word-break:break-word;min-height:50px}
+.hint{margin-top:10px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ChatRewind</h1>
+  <input id="name" type="text" placeholder="Apna naam likhein" autocomplete="off">
+  <div class="hint">Naam likh kar Enter dabayein</div>
+  <div id="out"></div>
+</div>
+<script>
+const input=document.getElementById('name');
+const out=document.getElementById('out');
+input.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    out.textContent=input.value.trim();
+    input.value='';
+  }
+});
+</script>
+</body>
+</html>
